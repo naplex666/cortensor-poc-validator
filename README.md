@@ -3,6 +3,10 @@
 An OpenMinion agent that checks whether a vulnerability report's proof of
 concept actually reproduces the claimed effect.
 
+Demo video: `docs/demo/poc-validator-demo.mp4` (68s, real GLM-5.3-Flash
+model run, 18 Dec 2026; raw log in `examples/model-run-2026-12-18.log`).
+Source: https://github.com/naplex666/cortensor-poc-validator
+
 ## How it works
 
 1. The agent calls `read_file` (read-only tool) on the report and the PoC.
@@ -24,6 +28,8 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
 
+Configure an OpenMinion provider in `.openminion/agents.json`
+(gitignored; the demo used GLM-5.3-Flash via an OpenAI-compatible gateway).
 Set the provider key in the environment, e.g. `OPENROUTER_API_KEY`
 (never commit a key).
 

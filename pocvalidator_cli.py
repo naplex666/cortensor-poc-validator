@@ -22,7 +22,6 @@ def approve(tool_name, args, approval_id) -> bool:
     print("\n[approval requested]")
     print(f"tool={tool_name} id={approval_id} args={str(args)[:600]}")
     answer = input("Allow this exact action? [yes/no] ").strip().lower()
-    print(f"[approval] answer={answer!r}")
     return answer in ("yes", "y")
 
 

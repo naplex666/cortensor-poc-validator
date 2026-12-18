@@ -97,11 +97,10 @@ def make_tools(work_dir: Path, target: str):
             return f"error: no such file: {path}"
         return p.read_text()[:6000]
 
-    @tool(min_scope="POWER_USER", idempotent=False)
+    @tool(min_scope="WRITE_SAFE", idempotent=False)
     def run_poc(poc_path: str) -> str:
         """Run a PoC script against the target and return its output.
         Requires operator approval. The PoC runs with a 30s timeout."""
-        print(f"[run_poc executing] {poc_path} -> {target}", flush=True)
         result_path = work_dir / RESULT_FILE
         try:
             proc = subprocess.run(
@@ -148,7 +147,7 @@ def validate(report_path: Path, poc_path: Path, target: str, session_id: str,
             result = agent.run(
                 f"Validate report {report_path} with PoC {poc_path} "
                 f"against target {target}.",
-                timeout_seconds=180,
+                timeout_seconds=600,
                 approval_callback=approve,
             )
             result_file = work_dir / RESULT_FILE
@@ -162,7 +161,6 @@ def validate(report_path: Path, poc_path: Path, target: str, session_id: str,
                 # A real model run happened and the approval-gated PoC
                 # produced output; do not throw that evidence away just
                 # because the final prose was not JSON.
-                print(f"[debug] model text: {result.text[:800]!r} observed={observed[:200]!r}", flush=True)
                 verdict = fallback_verdict(report_path.read_text(), observed)
                 used_fallback = True
             # The app layer decides from observation alone: the bug is

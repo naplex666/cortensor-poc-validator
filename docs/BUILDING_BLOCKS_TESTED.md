@@ -35,3 +35,10 @@ marker instead of discarding a completed validation.
 Expected: a later turn recalls a code word from the same session. Actual
 across five probes: refusal/deflection or quoting the probe file. No memory
 claim is made in this submission.
+
+### Tool scope for approval-gated execution (18 Dec 2026)
+
+`min_scope="WRITE"` crashed with `RUNTIME_ERROR: 'WRITE'`; `POWER_USER`
+requested approval but the tool never executed (empty PoC output).
+`WRITE_SAFE` requested approval and executed after operator approval:
+real GLM-5.3-Flash run, XSS case CONFIRMED with `REFLECTED` output.

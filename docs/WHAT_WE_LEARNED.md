@@ -16,3 +16,6 @@
 5. **Provider/model naming should fail early with guidance.** Sending a
    provider-prefixed model ID produced a provider 400; a local validation
    message naming the expected format would save a debugging cycle.
+6. **Tool scope names are load-bearing.** `WRITE` is not a valid scope and
+   `POWER_USER` silently never executed our tool after approval;
+   `WRITE_SAFE` is the scope that both gates and runs.
